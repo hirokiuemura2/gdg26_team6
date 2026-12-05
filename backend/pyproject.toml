@@ -1,0 +1,17 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Team6 FastAPI + Google Cloud Firestore backend"
+readme = "README.md"
+authors = [
+    { name = "Hiroki Iwai", email = "hirokiuemura2@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.1",
+    "google-auth>=2.63.3",
+    "google-cloud-firestore>=2.34.2",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn[standard]>=0.55.0",
+]

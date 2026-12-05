@@ -7,14 +7,22 @@ Minimal FastAPI boilerplate with a Google Cloud Firestore (`AsyncClient`) connec
 ```text
 backend/
 ├── .env.example
-├── requirements.txt
+├── .python-version
+├── main.py             # FastAPI app & Firestore lifespan management
+├── pyproject.toml
+├── uv.lock
 ├── README.md
 └── app/
     ├── __init__.py
-    ├── config.py   # Environment & GCP settings
-    ├── db.py       # Firestore AsyncClient setup & FastAPI `get_db` dependency
-    ├── router.py   # Single API router with base `/` endpoint
-    └── main.py     # FastAPI app & Firestore lifespan management
+    ├── core/
+    │   ├── __init__.py
+    │   └── config.py   # Environment & GCP settings
+    ├── db/
+    │   ├── __init__.py
+    │   └── firestore.py # Firestore AsyncClient setup & FastAPI `get_db` dependency
+    └── routers/
+        ├── __init__.py
+        └── router.py   # Single API router with base `/` endpoint
 ```
 
 ## Setup & Run Locally
@@ -22,10 +30,8 @@ backend/
 ```bash
 cd backend
 cp .env.example .env
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+uv sync
+uv run uvicorn main:app --reload
 ```
 
 Interactive docs are available at `http://127.0.0.1:8000/docs`.

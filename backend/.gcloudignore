@@ -1,0 +1,44 @@
+# Ignore metadata & git files
+.gcloudignore
+.git
+.gitignore
+
+# Python bytecode & build/test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment & secrets (never upload local .env or example files to Cloud Run)
+.env
+.env.*
+
+# Google Cloud / Firebase credentials & emulator logs
+*service-account*.json
+*credentials*.json
+gcp-key*.json
+firebase-adminsdk*.json
+firestore-debug.log
+ui-debug.log
+firebase-debug.log
+
+# OS, editor & docs
+.DS_Store
+.vscode/
+.idea/
+README.md
+
+.vscode/
+.idea/
+README.md

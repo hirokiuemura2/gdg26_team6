@@ -1,7 +1,15 @@
-# Python bytecode
+# Python bytecode & build/test caches
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
 
 # Virtual environments
 .venv/
@@ -12,11 +20,14 @@ venv/
 .env.*
 !.env.example
 
-# Google Cloud / Firebase credentials
+# Google Cloud / Firebase credentials & emulator logs
 *service-account*.json
 *credentials*.json
 gcp-key*.json
 firebase-adminsdk*.json
+firestore-debug.log
+ui-debug.log
+firebase-debug.log
 
 # OS & editor files
 .DS_Store
